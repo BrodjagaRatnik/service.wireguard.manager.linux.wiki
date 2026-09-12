@@ -8,6 +8,14 @@ other Linux hosts. It builds, monitors, and tears down tunnels end to end:
 provider configuration, killswitch enforcement, dead-link recovery, and
 session state are all handled by the addon itself.
 
+## Wiki pages
+
+- [Home](Home)
+- [Coexisting with other network setups](Coexisting-with-other-network-setups)
+- [How to get your NordVPN-Token](How-to-get-your-NordVPN-Token)
+- [Installation & Setup](Installation-&-Setup)
+- [VPN Provider Integration Policy](VPN-Provider-Integration-Policy)
+
 ## Highlights
 
 - **Native WireGuard** — no third-party VPN clients required
@@ -28,14 +36,6 @@ session state are all handled by the addon itself.
 ## Status
 
 Current release line: **stable (1.0.1) release**. All rc-scope features are end-to-end tested.
-
-## Wiki pages
-
-- [Home](Home)
-- [Coexisting with other network setups](Coexisting-with-other-network-setups)
-- [How to get your NordVPN-Token](How-to-get-your-NordVPN-Token)
-- [Installation & Setup](Installation-&-Setup)
-- [VPN Provider Integration Policy](VPN-Provider-Integration-Policy)
 
 ## Compatibility
 
