@@ -35,6 +35,7 @@ Current release line: **stable (1.0.1) release**. All rc-scope features are end-
 - [Coexisting with other network setups](Coexisting-with-other-network-setups)
 - [How to get your NordVPN-Token](How-to-get-your-NordVPN-Token)
 - [Installation & Setup](Installation-&-Setup)
+- [VPN Provider Integration Policy](VPN-Provider-Integration-Policy)
 
 ## Compatibility
 
