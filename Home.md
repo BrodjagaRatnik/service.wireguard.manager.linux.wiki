@@ -60,5 +60,3 @@ Please include:
 - relevant `kodi.log` lines around the event
 - output of `ls /sys/class/net` and `sudo iptables -L -n` if the issue
   involves networking
-
-*Created by Doemela*
