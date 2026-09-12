@@ -1,7 +1,4 @@
 # WireGuard Manager (Linux Desktop)
-
-Welcome to the **WireGuard Manager** wiki.
-
 WireGuard Manager is a lightweight Kodi service addon that manages native
 WireGuard VPN tunnels on Linux systems — Raspberry Pi, desktop distros, and
 other Linux hosts. It builds, monitors, and tears down tunnels end to end:
@@ -9,7 +6,6 @@ provider configuration, killswitch enforcement, dead-link recovery, and
 session state are all handled by the addon itself.
 
 ## Wiki pages
-
 - [Home](Home)
 - [Coexisting with other network setups](Coexisting-with-other-network-setups)
 - [How to get your NordVPN-Token](How-to-get-your-NordVPN-Token)
@@ -17,7 +13,6 @@ session state are all handled by the addon itself.
 - [VPN Provider Integration Policy](VPN-Provider-Integration-Policy)
 
 ## Highlights
-
 - **Native WireGuard** — no third-party VPN clients required
 - **Provider-ready** — built-in support for **Mullvad**, **NordVPN**, **PIA**
   and **Custom** (bring your own `.conf`)
@@ -34,11 +29,9 @@ session state are all handled by the addon itself.
   VPN sessions at Kodi start for a clean slate
 
 ## Status
-
 Current release line: **stable (1.0.1) release**. All rc-scope features are end-to-end tested.
 
 ## Compatibility
-
 Runs on Linux hosts with:
 - a recent kernel with WireGuard support
 - Python 3 (bundled with Kodi)
@@ -47,7 +40,6 @@ Runs on Linux hosts with:
 Developed and tested on Raspberry Pi 5 (LibreELEC dev environment) and Debian 13.
 
 ## Contributing & issue reporting
-
 Bug reports and feature requests go to the
 [issues page](https://github.com/BrodjagaRatnik/service.wireguard.manager.linux/issues).
 Please include:
