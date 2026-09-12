@@ -1,4 +1,4 @@
-# WireGuard Manager (Linux)
+# WireGuard Manager (Linux Desktop)
 
 Welcome to the **WireGuard Manager** wiki.
 
@@ -33,14 +33,8 @@ Current release line: **stable (1.0.1) release**. All rc-scope features are end-
 
 - [Home](Home)
 - [Coexisting with other network setups](Coexisting-with-other-network-setups)
-- *(more pages: ...)*
-
-## Quick start
-
-1. Install the addon on your Kodi device (Linux)
-2. Pick a provider (Mullvad / Nord / PIA / Custom)
-3. Import or refresh your provider credentials/keys
-4. Connect via the addon menu
+- [How to get your NordVPN-Token](How-to-get-your-NordVPN-Token)
+- [Installation & Setup](Installation-&-Setup)
 
 ## Compatibility
 
