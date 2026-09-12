@@ -36,7 +36,7 @@ before the stable (1.0.1) release.
 
 - [Home](Home)
 - [Coexisting with other network setups](Coexisting-with-other-network-setups)
-- *(more pages: add here as they are written)*
+- *(more pages: ...)*
 
 ## Quick start
 
