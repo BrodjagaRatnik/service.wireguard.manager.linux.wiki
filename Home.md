@@ -27,10 +27,7 @@ session state are all handled by the addon itself.
 
 ## Status
 
-Current release line: **0.9.0~rc** (release candidate).
-
-All rc-scope features are end-to-end tested. The addon is in a burn-in period
-before the stable (1.0.1) release.
+Current release line: **stable (1.0.1) release**. All rc-scope features are end-to-end tested.
 
 ## Wiki pages
 
