@@ -14,7 +14,7 @@
 4. Select **Install**.
 5. Once the installation is complete, the **Setup Wizard** will launch automatically to guide you through the initial configuration and token import.
 
-> **Tip:** Installing via the Repository is the recommended method. It ensures you receive **automatic updates** for bug fixes and new Raspberry Pi 5 performance optimizations as soon as they are released.
+> **Tip:** Installing via the Repository is the recommended method. It ensures you receive **automatic updates** for bug fixes as soon as they are released.
 
 ### 3. Critical: Uninstallation
 ⚠️ **IMPORTANT**: Because the background watchdog runs at the OS level (Systemd), Kodi cannot remove it automatically.
