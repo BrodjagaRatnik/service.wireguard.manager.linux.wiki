@@ -37,9 +37,47 @@ not (yet) detect or account for third-party bridges and Docker chains.
 
 ### Workaround
 
-If you run Docker on the same machine, either:
-- stop/disable the Docker daemon while the VPN session is active, or
-- accept that the addon's killswitch behavior is not guaranteed in that setup.
+If you run Docker (or a Thread radio) on the same machine, mark those
+interfaces as unmanaged so NetworkManager stops interfering with them.
+Create `/etc/NetworkManager/conf.d/99-unmanaged-devices.conf`:
+
+```ini
+[device-docker-unmanaged]
+match-device=interface-name:docker*;interface-name:br-*
+managed=0
+
+[device-thread-unmanaged]
+match-device=interface-name:wpan0
+managed=0
+```
+Then reboot (or at minimum restart NetworkManager — a restart alone may not be enough, since NetworkManager only reads conf.d at startup):
+```bash
+sudo systemctl restart NetworkManager
+```
+You can verify the exclusions are active with nmcli device status (unmanaged interfaces no longer appear with a connection profile).
+
+> **Note:** NetworkManager only reads `conf.d` at startup, so a reboot
+> is the safest way to guarantee the exclusion is active.
+
+## Fix: static SSH tunnels interrupted by tunnel toggling
+
+If you run long-lived SSH tunnels, they may be interrupted when the
+WireGuard tunnel is toggled, because traffic gets re-routed through
+the tunnel interface.
+
+Solve this by pinning a static route for the SSH destination through
+your primary (non-VPN) interface:
+
+```bash
+nmcli connection modify <primary_connection> +ipv4.routes "<destination> <gateway>"
+```
+
+Replace `<primary_connection>` with your primary connection profile
+(`nmcli connection show` to list them), `<destination>` with the SSH
+target (or its subnet), and `<gateway>` with your local gateway.
+
+Credit: @hcgraf — solutions proposed in
+[discussion #3](https://github.com/BrodjagaRatnik/service.wireguard.manager/discussions/3).
 
 ## Diagnosing a conflict
 
@@ -93,48 +131,4 @@ third-party firewall chain is diverting traffic.
 - The `br-*` bridge / Docker interaction is documented as a **known
   limitation** for the `1.0.x` release line. No automated detection or
   workaround is implemented yet.
-
-### Workaround
-
-If you run Docker (or a Thread radio) on the same machine, mark those
-interfaces as unmanaged so NetworkManager stops interfering with them.
-Create `/etc/NetworkManager/conf.d/99-unmanaged-devices.conf`:
-
-```ini
-[device-docker-unmanaged]
-match-device=interface-name:docker*;interface-name:br-*
-managed=0
-
-[device-thread-unmanaged]
-match-device=interface-name:wpan0
-managed=0
-```
-Then reboot (or at minimum restart NetworkManager — a restart alone may not be enough, since NetworkManager only reads conf.d at startup):
-```bash
-sudo systemctl restart NetworkManager
-```
-You can verify the exclusions are active with nmcli device status (unmanaged interfaces no longer appear with a connection profile).
-
-> **Note:** NetworkManager only reads `conf.d` at startup, so a reboot
-> is the safest way to guarantee the exclusion is active.
-
-## Fix: static SSH tunnels interrupted by tunnel toggling
-
-If you run long-lived SSH tunnels, they may be interrupted when the
-WireGuard tunnel is toggled, because traffic gets re-routed through
-the tunnel interface.
-
-Solve this by pinning a static route for the SSH destination through
-your primary (non-VPN) interface:
-
-```bash
-nmcli connection modify <primary_connection> +ipv4.routes "<destination> <gateway>"
-```
-
-Replace `<primary_connection>` with your primary connection profile
-(`nmcli connection show` to list them), `<destination>` with the SSH
-target (or its subnet), and `<gateway>` with your local gateway.
-
-Credit: @hcgraf — solutions proposed in
-[discussion #3](https://github.com/BrodjagaRatnik/service.wireguard.manager/discussions/3).
   
