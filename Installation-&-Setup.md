@@ -20,7 +20,7 @@
 ⚠️ **IMPORTANT**: Because the background watchdog runs at the OS level (Systemd), Kodi cannot remove it automatically.
 * **You must use the "Factory Reset" button** in the addon settings **before** uninstalling to fully remove system files and keymaps. See ⚙️ [[Settings-Explained]] 💻 [[Manual Commands, Cleanup]]
 
-Minimal install on a headless or stripped-down system:
+### 4. Minimal install on a headless or stripped-down system:
 
     sudo apt update && sudo apt install -y wireguard wireguard-tools curl network-manager iptables
 
