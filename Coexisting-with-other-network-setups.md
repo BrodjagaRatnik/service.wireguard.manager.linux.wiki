@@ -1,5 +1,3 @@
-# Coexisting with other network setups
-
 This addon manages its own WireGuard tunnels, killswitch chain, and session
 state. It assumes it is the *only* VPN/network-integrity layer on the box.
 Other network tooling (Docker, libvirt, other VPN clients, bridging daemons)
