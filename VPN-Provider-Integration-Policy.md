@@ -1,5 +1,3 @@
-### 📘 VPN Provider Integration Policy
-
 This page outlines the strict technical standards required for adding new VPN provider integrations into the WireGuard Manager (Linux Desktop) addon. 
 
 To keep this open-source project maintainable, fast, and free of architectural clutter, **new provider integrations will only be considered if their backend infrastructure meets modern, clean development standards (like NordVPN).** 
