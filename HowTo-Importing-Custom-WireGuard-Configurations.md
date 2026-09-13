@@ -1,5 +1,3 @@
-# How-To: Importing Custom WireGuard Configurations (Linux Desktop)
-
 Want to use a VPN provider that is not built into the addon by default? The Custom mode lets you import any existing WireGuard `.conf` file directly — from another VPN provider, a commercial config you downloaded, or one you generated yourself.
 
 ---
