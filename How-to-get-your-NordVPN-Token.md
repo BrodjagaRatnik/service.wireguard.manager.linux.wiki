@@ -1,6 +1,4 @@
-## 🔑 How to get your NordVPN Token
-
-To use this addon, you need your NordVPN **Manual Setup Token**. This is different from your regular email and password.
+To use this addon, you need your NordVPN 🔑 **Manual Setup Token**. This is different from your regular email and password.
 
 ### Step-by-Step Extraction:
 1.  Log in to your account at [nordvpn.com](https://nordvpn.com/blog/nordvpn-login-and-sign-up-process/).
