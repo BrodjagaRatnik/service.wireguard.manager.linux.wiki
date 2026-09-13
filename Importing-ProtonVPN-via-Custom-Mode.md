@@ -1,5 +1,3 @@
-# Importing ProtonVPN via Custom Mode (Linux Desktop)
-
 ProtonVPN works beautifully with this addon via the Custom import feature — no built-in provider needed. Proton lets you export a native WireGuard `.conf` straight from your account, so the only real work is picking a valid filename.
 
 ---
