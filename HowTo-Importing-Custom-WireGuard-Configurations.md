@@ -5,16 +5,18 @@ Want to use a VPN provider that is not built into the addon by default? The Cust
 ## Step 1: Prepare your `.conf` file(s)
 The desktop version uses **standard WireGuard configuration files** (the same `wg-quick` format tools like `wg` and most VPN providers export):
 ```ini
+# FriendlyName = Custom <COUNTRY> <CITY> <(SERVER) NUMBER>
 [Interface]
-PrivateKey = YOUR_PRIVATE_KEY_HERE_======================
-Address = 10.5.0.2/32
-DNS = 103.86.96.100, 103.86.99.100
+PrivateKey = <YOUR_PRIVATE_KEY_HERE>
+Address = <CLIENT_IP>/32
+DNS = <PROVIDER_INTERNAL_DNS_IP>
 MTU = 1420
 
 [Peer]
-PublicKey = VSa6XYcD279ahd3IuEiUH6VpXn0+h+kWrD4OcN1ExUs=
-Endpoint = 146.70.55.43:51820
+PublicKey = <SERVER_PUBLIC_KEY>
+Endpoint = <SERVER_IP>:51820
 AllowedIPs = 0.0.0.0/0
+PersistentKeepalive = 25
 PersistentKeepalive = 25
 ```
 
