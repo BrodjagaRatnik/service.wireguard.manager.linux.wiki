@@ -12,15 +12,16 @@ The exported file is already in the standard `wg-quick` format the desktop addon
 
 ### 🇨🇭 Example: `custom_pr_nl.conf`
 ```ini
+# FriendlyName = Custom PROTON <COUNTRY> <CITY> <(SERVER) NUMBER>
 [Interface]
-PrivateKey = YOUR_PROTON_PRIVATE_KEY_===================
-Address = 10.2.0.2/32
-DNS = 10.2.0.1
+PrivateKey = <YOUR_PROTON_PRIVATE_KEY_HERE>
+Address = <PROTON_CLIENT_IP>/32
+DNS = <PROTON_PROVIDER_INTERNAL_DNS_IP>
 
 [Peer]
-PublicKey = YOUR_PROTON_SERVER_PUBLIC_KEY_==============
+PublicKey = <YOUR_PROTON_SERVER_PUBLIC_KEY_HERE>
 AllowedIPs = 0.0.0.0/0
-Endpoint = 185.159.157.43:51820
+Endpoint = <PROTON_SERVER_IP>:51820
 ```
 
 No changes to the file content are needed — unlike LibreELEC there is no ConnMan conversion and no `AllowedIPs` split trick required; NetworkManager handles the default route natively.
