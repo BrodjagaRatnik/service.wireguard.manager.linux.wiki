@@ -12,12 +12,12 @@ saves a lot of confusion when something looks wrong:
 
 | Layer | Where it runs | What it watches | Where its logs go |
 |---|---|---|---|
-| VPN Route Watchdog | Standalone systemd service | Physical link (blackout), tunnel interface presence, default route, interface transitions | systemd journal |
+| VPN Route Watchdog | Integrated thread inside the Kodi monitor service (since v1.0.5; standalone systemd service up to v1.0.4) | Physical link (blackout), tunnel interface presence, default route, interface transitions, connector activity | kodi.log (helper subprocess also writes to standalone_wm.log) |
 | Tunnel Checker | Inside the Kodi monitor service | The tunnel's data path (connectivity ping) and recovery | kodi.log |
 
 Key behaviors of each layer:
 
-**VPN Route Watchdog (systemd)**
+**VPN Route Watchdog (integrated service thread)**
 - Detects total physical disconnects and triggers the blackout UI.
 - Detects "internet up but tunnel interface missing" or "physical link up but
   no default route" and triggers the reconnect helper.
@@ -25,9 +25,32 @@ Key behaviors of each layer:
   interface and routes stay up, so from its perspective the box is healthy.
 - Pauses entirely while a manual session is active (shield logic) - it will
   never touch a user-chosen session.
+- Pauses while a connector lock is held, and resumes when it releases.
+- A session gate suppresses reconnect-helper spawns when no active session
+  exists on disk (v1.0.5) - cold boots without a session stay silent.
+- Since v1.0.5 the watchdog runs as a thread in the Kodi service process.
+  Upgrading from v1.0.4 or earlier removes the legacy
+  `systemd --user` unit automatically; no journalctl output is produced
+  anymore.
 - Read its logs with:
 
-      journalctl -f | grep -i watchdog
+      grep -iE "service.wireguard.manager" ~/.kodi/temp/kodi.log
+
+Useful watchdog markers in kodi.log:
+
+| Log line | Meaning |
+|---|---|
+| Service Launcher: Integrated watchdog thread started. | Watchdog came up with the Kodi service (v1.0.5) |
+| Service: SHIELD ACTIVE - SESSION FOUND. Pausing watchdog. | A manual session exists; watchdog holds off |
+| Shield cleared. Resuming watchdog operation. | Shield released, watchdog resumes |
+| Watchdog Check: Active connector lock found. Pausing evaluation until released. | A connect/disconnect sequence is in flight |
+| Watchdog Check: Connector lock released. Resuming evaluation. | Sequence finished; evaluation resumed |
+
+The reconnect helper (when spawned) logs to
+`~/.kodi/userdata/addon_data/service.wireguard.manager.linux/standalone_wm.log`
+(with timestamps and PIDs), since it runs outside the Kodi process. On every
+Kodi restart the previous generation is rotated to `standalone_wm.log.old`,
+so one generation of history is preserved.
 
 **Tunnel Checker (Kodi monitor)**
 - Runs a tunnel sanity check every 300 seconds, if the Check Tunnel setting
@@ -40,9 +63,7 @@ Key behaviors of each layer:
   episode) and a notification when the cycle-fail breaker trips (v1.0.3).
 
 Tip: if you kill the WireGuard server to test, expect the Tunnel Checker to
-react (within ~5 minutes, with nothing playing), not the route watchdog. And
-do not look for systemd-component output in kodi.log - it only writes to the
-journal.
+react (within ~5 minutes, with nothing playing), not the route watchdog.
 
 ## Is the tunnel checker alive?
 
@@ -84,6 +105,11 @@ The addon touches three shared areas of the system:
 
 Any external component that also manipulates interfaces, firewall chains, or
 the default route can collide with these steps.
+
+Since v1.0.5, the addon's IPv6 management targets only physical NetworkManager
+connections (ethernet/wireless, including legacy 802-3-ethernet and
+802-11-wireless types). Third-party connection profiles are never modified
+by the addon's IPv6 hardening/restore.
 
 ## Known limitation: br-* bridges (Docker / containers)
 
@@ -152,7 +178,7 @@ Run these checks in order when a connection behaves oddly alongside other
 network setups:
 
 ### 1. Check the interfaces (sysfs scan)
-ls /sys/class/net or: ip link show
+    ls /sys/class/net or: ip link show
 
 Look for:
 - your physical interface (e.g. enp3s0, wlp2s0),
@@ -163,7 +189,7 @@ If bridge interfaces are present alongside your WireGuard interface, you are
 in the known-limitation scenario above.
 
 ### 2. Check the iptables chain
-sudo iptables -L LINUX_WG_KILLSWITCH -n -v
+    sudo iptables -L LINUX_WG_KILLSWITCH -n -v
 
 Notes:
 - A healthy active session shows the chain with references and matching
@@ -177,13 +203,25 @@ Notes:
   overlap with your tunnel subnets.
 
 ### 3. Check the right log for the right component
-For the Tunnel Checker (Kodi monitor):
+
+For the Tunnel Checker, the VPN Route Watchdog, and the Kodi monitor
+service in general:
 
     grep -iE "service.wireguard.manager" ~/.kodi/temp/kodi.log | tail -30
 
-For the VPN Route Watchdog (systemd):
+For the reconnect helper subprocess (when it spawns):
 
-    journalctl -f | grep -i watchdog
+    tail ~/.kodi/userdata/addon_data/service.wireguard.manager.linux/standalone_wm.log
+
+(Legacy v1.0.4 and earlier only: the standalone watchdog wrote to the
+systemd journal - `journalctl -f | grep -i watchdog` - but this component
+no longer exists as of v1.0.5.)
+
+A disconnect summary marker is available for quick diagnosis:
+`VPN Ops Profile: total_disconnect = <n>ms` appears in kodi.log after every
+disconnect (v1.0.5). Values around or below ~1000ms on typical hardware are
+healthy; multi-second values indicate external interference such as a very
+large NetworkManager connection set or slow sysctl responsiveness.
 
 ### 4. Verify the exit IP
 Confirm which way traffic actually exits:
@@ -201,3 +239,10 @@ third-party firewall chain is diverting traffic.
   discovery, ping results and breaker state) shipped in v1.0.3.
 - Manual-session survival across Kodi restarts, crashes and automatic
   recovery shipped in v1.0.3.
+- VPN Route Watchdog migrated from a standalone systemd user service into
+  the Kodi monitor service as an integrated thread; the legacy unit is
+  removed automatically on upgrade, and watchdog output now lives in
+  kodi.log (v1.0.5).
+- IPv6 hardening/restore restricted to physical NetworkManager connections;
+  disconnects now complete in under 1 second and full location switches in
+  roughly 3 seconds, down from ~7s and ~16s respectively (v1.0.5).
