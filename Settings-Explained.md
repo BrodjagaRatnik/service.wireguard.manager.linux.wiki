@@ -38,7 +38,12 @@ Depending on your provider, different options will appear:
 These settings control how your connection maps stay updated and how long connections last.
 
 *   **Update Interval (Hours):** Sets how often (between 1 and 168 hours) the app should download fresh, updated server lists from your provider.
-*   **Check Tunnel:** When turned on, the app runs a tunnel check on a ~60-second loop, verifying end-to-end connectivity with a routing ping and forcing a reconnect on dead links.
+*   **Check Tunnel:** When turned on, the app runs a tunnel check on a ~30-second loop,
+    verifying end-to-end connectivity with a routing ping and forcing a reconnect on
+    dead links. During active playback, a dropped tunnel is repaired silently in the
+    background by a reconnect helper (~1 second), so your stream is not interrupted
+    by dialogs. Automated (mapped) sessions are additionally guarded by the watchdog,
+    which restores the exact intended server after a connection loss.
 *   **Only fetch active servers** *(Mullvad)*: Downloads operational servers only, preventing connection attempts to relays currently offline for maintenance.
 *   **Only use Mullvad-owned infrastructure** *(Mullvad)*: Excludes rented infrastructure, forcing the add-on to only build tunnels with servers owned directly by Mullvad.
 *   **Enable VPN Killswitch** 🔒 Advanced Security: Zero-Leak Killswitch — a robust, **post-connect firewall Killswitch**. If your WireGuard tunnel unexpectedly drops, fails to handshake, or gets disconnected by the provider, all public outbound traffic is instantly blocked at the firewall level to prevent unencrypted data leaks.
@@ -59,10 +64,19 @@ These settings control how your connection maps stay updated and how long connec
 This section handles selecting locations and managing server files.
 
 ### 🌐 Location Pickers
-*   **Choose Countries:** Opens a menu to let you select which country servers you want to use.
+*   **Choose Countries:** Opens a multi-select menu to let you select which country servers you want to use. Your current selection is pre-checked, and a confirmation dialog summarizes all added and removed countries before anything is saved.
 *   **Selected Countries (NordVPN):** Shows your chosen NordVPN country codes. You can use the helper buttons below it (**View Europe Codes**, **View Americas Codes**, and **View MEA Codes**) to open tables with the correct location numbers.
 *   **Selected Countries (PIA):** Shows your chosen lowercase PIA location names (like `uk` or `uk_manchester`).
-*   **Filter (Mullvad):** Enter two-letter country codes separated by commas (like `nl,us,gb`) to restrict the server list to those regions.
+*   **Filter (Mullvad):** Holds your selected Mullvad country codes (like `be,de,gb`), maintained through **Choose Countries**. Relays marked *(not owned)* are rented infrastructure; enable the ownership setting in section 2 to exclude them.
+
+### 🗑️ Removing a Country
+Removing a country is a real teardown, not just a menu change:
+*   Its NetworkManager profiles and WireGuard `.config` files are permanently deleted from your device storage.
+*   Any VPN Mapping slots pointing to that country are cleared automatically.
+*   If the removed country's tunnel was actively connected, it is disconnected cleanly (killswitch and routes restored).
+*   Removed countries will not reappear after updates or restarts.
+
+⚠️ **Settings are cached until saved:** after confirming your selection, press **'OK'** in the main settings menu to persist your changes to disk. Until then, a crash or forced shutdown of Kodi would restore the previous country selection on the next start. A toast reminder appears after every selection change.
 
 ### 🛠 System Operations
 *   **Update/Regenerate Configs:** Builds and writes fresh profile configuration blocks onto your device storage based on your settings.
@@ -70,7 +84,7 @@ This section handles selecting locations and managing server files.
 
 ---
 
-## 🗺 4. VPN Mapping (The Priority System)
+## 🗺️ 4. VPN Mapping (The Priority System)
 
 This automated tool pairs specific VPN locations directly to individual Kodi video add-ons.
 
@@ -82,6 +96,7 @@ This automated tool pairs specific VPN locations directly to individual Kodi vid
 ### Connection Behavior:
 *   **Manual Override:** If you connect to a VPN manually from the main menu, it stays on forever. Going back to the Home screen will **NOT** disconnect you.
 *   **Automated Triggers:** If a VPN connects because you started a mapped add-on app, it is temporary. It will automatically and silently close **5 seconds** after you return to the Home screen.
+*   **Slot Cleanup:** If you remove a country via **Choose Countries**, any mapping slots that pointed to a server in that country are cleared automatically. Simply re-run the wizard to assign a new location to a freed slot.
 
 ⚠️ **Important Tip for UK Streaming:** 
 > When configuring automated app maps for the United Kingdom slot, wait a second until the VPN is fully connected before starting your stream. This prevents apps like the BBC from blocking your handshake.
@@ -94,7 +109,6 @@ Advanced tools to help you troubleshoot, fix issues, and restart services.
 
 *   **Check Service Status:** Checks the system to see if the background VPN monitoring loop and timers are active.
 *   **Restart Service:** Restarts the background listener engine if your automatic connection switching ever freezes up.
-*   **Force Reinstall:** Overwrites and repairs broken system settings, background services, and remote control buttons.
 *   **DNS Leak Test:** Executes a network diagnostic test to verify that your requests are safely encrypted inside the WireGuard tunnel and are not leaking to your internet provider.
 *   **Reset Network Subsystem:** Only use if there are network troubles — this disconnects all VPN connections! Disconnects VPN services, clears service cache, flushes IP routing, and disengages the firewall killswitch.
 *   **Factory Reset:** Complete reset. Erases all tokens, database settings, and logs. This uninstalls vpn-watchdog.service, the WireGuard manager key file and all WireGuard config files.
