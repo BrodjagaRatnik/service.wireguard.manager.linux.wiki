@@ -10,11 +10,21 @@ otherwise.
 | Ubuntu Desktop | arm64 | Tested, approved | One-time privilege setup via polkit |
 | Debian | arm64 | Tested, approved | Same package names as Ubuntu |
 | LMDE (Linux Mint Debian Edition) | x86_64 | Tested, approved | Runs on PC hardware, not on Raspberry Pi |
+| EndeavourOS ARM | aarch64 | Tested, approved | First pacman-ecosystem platform. Requires `wheel` group membership for polkit. See privilege note below. |
+
+**EndeavourOS ARM privilege note:** the image places per-user rules in
+`/etc/sudoers` *after* the `@includedir` directive. Due to sudo's
+last-match-wins semantics these rules override the addon's NOPASSWD
+drop-in, causing killswitch engagement failures logged as
+"sudo: a terminal is required". Fix: move the user rule to
+`/etc/sudoers.d/00-<user>-base` so it loads before the killswitch drop-in:
+
+    pkexec sed -i '/^<user>\s*ALL=(ALL:ALL) ALL$/d' /etc/sudoers
+    pkexec sh -c 'printf "<user> ALL=(ALL:ALL) ALL\n" > /etc/sudoers.d/00-<user>-base && chmod 440 /etc/sudoers.d/00-<user>-base'
+    pkexec visudo -c
 
 ### Observed behaviour across tested distributions
-
 Test results were functionally identical on all verified platforms:
-
 - Connection establishment within approx. 600 ms per profile
 - Killswitch engages and deactivates cleanly around every switch
 - NetworkManager hardening enforced per tunnel interface
