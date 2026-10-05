@@ -30,8 +30,6 @@ Runs on Linux hosts with:
 - Python 3 (bundled with Kodi)
 - `iptables` access for the killswitch chain
 
-Developed and tested on Raspberry Pi 5 (LibreELEC dev environment) and Debian 13.
-
 ## Contributing & issue reporting
 Bug reports and feature requests go to the
 [issues page](https://github.com/BrodjagaRatnik/service.wireguard.manager.linux/issues).
