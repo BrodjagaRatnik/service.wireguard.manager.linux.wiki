@@ -21,9 +21,6 @@ session state are all handled by the addon itself.
 - **Disconnect on start**  — optionally force-break all active
   VPN sessions at Kodi start for a clean slate
 
-## Status
-Current release line: **stable (1.0.1) release**. All rc-scope features are end-to-end tested.
-
 ## Compatibility
 Runs on Linux hosts with:
 - a recent kernel with WireGuard support
