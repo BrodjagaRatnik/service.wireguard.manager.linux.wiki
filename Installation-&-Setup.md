@@ -24,10 +24,16 @@
 
     sudo apt update && sudo apt install -y wireguard wireguard-tools curl network-manager iptables
 
-On a typical desktop installation, NetworkManager and iptables are already
-present, so this suffices:
+On a typical desktop installation, NetworkManager and curl are already present, so this usually suffices:
 
-    sudo apt update && sudo apt install -y wireguard wireguard-tools curl
+    sudo apt update && sudo apt install -y wireguard wireguard-tools iptables
+
+Verify the required binaries are reachable before starting Kodi:
+
+    which wg && which iptables
+
+If `wg` is not found, the addon will log
+"Failed to generate secure Curve25519 key pair: [Errno 2] No such file or directory: 'wg'" at regular intervals and no tunnel can be established.
 
 ### 5. Selective routing (per-user VPN enforcement)
 
