@@ -11,6 +11,7 @@ otherwise.
 | Debian | arm64 | Tested, approved | Same package names as Ubuntu |
 | LMDE (Linux Mint Debian Edition) | x86_64 | Tested, approved | Runs on PC hardware, not on Raspberry Pi |
 | EndeavourOS ARM | aarch64 | Tested, approved | First pacman-ecosystem platform. Requires `wheel` group membership for polkit. See privilege note below. |
+| openSUSE Tumbleweed | aarch64 | Not feasible | Kodi is not available in the official aarch64 repositories and Packman does not provide aarch64 builds. RPM coverage completed on x86_64 instead. |
 
 **EndeavourOS ARM privilege note:** the image places per-user rules in
 `/etc/sudoers` *after* the `@includedir` directive. Due to sudo's
