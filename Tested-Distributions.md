@@ -1,5 +1,3 @@
-# Tested Distributions
-
 The addon has been validated on the platforms below. Tests were performed on
 Raspberry Pi 5 hardware (aarch64) unless noted otherwise.
 
