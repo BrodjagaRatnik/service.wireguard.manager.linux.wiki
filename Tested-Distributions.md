@@ -13,6 +13,7 @@ otherwise.
 | EndeavourOS ARM | aarch64 | Tested, approved | First pacman-ecosystem platform. Requires `wheel` group membership for polkit. See privilege note below. |
 | openSUSE Tumbleweed | aarch64 | Not feasible | Kodi is not available in the official aarch64 repositories and Packman does not provide aarch64 builds. RPM coverage completed on x86_64 instead. |
 | Fedora 44 (KDE) | aarch64 | Tested, approved | Full SELinux enforcing compatibility verified: killswitch chain passes policy without adjustments. One-time privilege setup completes on first prompt. |
+| DietPi | arm64 | Tested, approved (headless) | Validates the minimal-install section: all four binaries installable on a stripped-down system per documented commands. GUI-less operation means the one-time killswitch privilege setup cannot be completed from console without a desktop environment. |
 > [!NOTE]
 **EndeavourOS ARM privilege note:** the image places per-user rules in
 `/etc/sudoers` *after* the `@includedir` directive. Due to sudo's
