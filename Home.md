@@ -1,5 +1,5 @@
-# WireGuard Manager (Linux Desktop)
-WireGuard Manager is a lightweight Kodi service addon that manages native
+# WireGuard VPN Manager (Linux Desktop)
+WireGuard VPN Manager is a lightweight Kodi service addon that manages native
 WireGuard VPN tunnels on Linux systems — Raspberry Pi, desktop distros, and
 other Linux hosts. It builds, monitors, and tears down tunnels end to end:
 provider configuration, killswitch enforcement, dead-link recovery, and
