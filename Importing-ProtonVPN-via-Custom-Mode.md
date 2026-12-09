@@ -1,7 +1,5 @@
 ProtonVPN works beautifully with this addon via the Custom import feature — no built-in provider needed. Proton lets you export a native WireGuard `.conf` straight from your account, so the only real work is picking a valid filename.
 
----
-
 ## Step 1: Get your WireGuard config from Proton
 
 1. Log in at [account.protonvpn.com](https://account.protonvpn.com) → **Downloads** → **WireGuard configuration**
