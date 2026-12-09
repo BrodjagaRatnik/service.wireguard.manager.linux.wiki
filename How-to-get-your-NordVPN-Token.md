@@ -9,7 +9,4 @@ To use this addon, you need your NordVPN 🔑 **Manual Setup Token**. This is di
 6.  Look for the **Access Token** section and click **Generate new token**.
 7.  Select **"No expiration"** (recommended for Kodi) and click **Generate token**.
 8.  **Copy this token immediately.** You will need to paste it into the Kodi Addon settings or save it as a `.txt` file to import during the Setup Wizard.
-
----
-
 > 💡 **Pro Tip:** If you save the token into a file named `blahblah.txt` on a USB drive, the addon's **Setup Wizard** can import it automatically, saving you from typing a long string of characters using an on-screen keyboard.
