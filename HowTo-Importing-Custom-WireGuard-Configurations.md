@@ -63,10 +63,12 @@ During import the addon will, for each profile:
 - Copy the file to the addon's config directory (`~/.config/wireguard/`)
 - Register it with NetworkManager (`nmcli connection import`)
 - Configure it for manual control (`autoconnect = no`, DNS priority, default-route handling — identical to the built-in Mullvad behavior)
+
 ---
 
 ## Step 3: Connect
 Open the addon launcher, select your imported custom profile, and connect. The addon verifies the tunnel end-to-end after connecting; if a profile is dead (endpoint down, bad key), the automatic retry chain moves to the next candidate in your imported list.
+
 ---
 
 ## Troubleshooting
