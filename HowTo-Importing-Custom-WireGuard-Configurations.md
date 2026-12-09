@@ -1,7 +1,5 @@
 Want to use a VPN provider that is not built into the addon by default? The Custom mode lets you import any existing WireGuard `.conf` file directly — from another VPN provider, a commercial config you downloaded, or one you generated yourself.
 
----
-
 ## Step 1: Prepare your `.conf` file(s)
 The desktop version uses **standard WireGuard configuration files** (the same `wg-quick` format tools like `wg` and most VPN providers export):
 ```ini
@@ -51,7 +49,6 @@ The file must be **readable by the user running Kodi**. If you prepared or renam
 ```bash
 sudo chown -R $USER:$USER ~/Downloads/wg/
 ```
----
 
 ## Step 2: Import through the addon
 1. Open the addon menu and choose **Import Single File** or **Import Whole Folder (Bulk Import)**
@@ -64,12 +61,8 @@ During import the addon will, for each profile:
 - Register it with NetworkManager (`nmcli connection import`)
 - Configure it for manual control (`autoconnect = no`, DNS priority, default-route handling — identical to the built-in Mullvad behavior)
 
----
-
 ## Step 3: Connect
 Open the addon launcher, select your imported custom profile, and connect. The addon verifies the tunnel end-to-end after connecting; if a profile is dead (endpoint down, bad key), the automatic retry chain moves to the next candidate in your imported list.
-
----
 
 ## Troubleshooting
 **"The name of the WireGuard config must be a valid interface name"**
