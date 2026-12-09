@@ -2,9 +2,7 @@ This page outlines the strict technical standards required for adding new VPN pr
 
 To keep this open-source project maintainable, fast, and free of architectural clutter, **new provider integrations will only be considered if their backend infrastructure meets modern, clean development standards (like NordVPN).** 
 
-If a provider relies on messy, multi-layered, or dynamic handshake mechanisms, it will be rejected. 
-
----
+If a provider relies on messy, multi-layered, or dynamic handshake mechanisms, it will be rejected.
 
 ### 🟢 What We Accept (The "Good Stuff")
 
@@ -14,8 +12,6 @@ We look for clean, predictable, and standard implementations. A provider will be
 * **Static Profile Generation:** The provider allows the extraction of a permanent Private/Public key pair from your account dashboard. The configuration profiles can be compiled instantly on local storage without calling active background helper tools.
 * **Standard DNS Compatibility:** The endpoints respect standard WAN/LAN routing rules and allow clean public DNS routing inside the tunnel boundaries.
 
----
-
 ### 🔴 What We Reject (The "Grief Standards")
 
 We will not spend days reverse-engineering closed, broken, or undocumented backend platforms. A provider is automatically disqualified if it uses:
@@ -24,8 +20,6 @@ We will not spend days reverse-engineering closed, broken, or undocumented backe
 * **Dynamic Node Registration Handshakes:** The infrastructure requires the addon to execute dynamic API requests over local server ports (e.g., hitting individual endpoint nodes on port 1337 to complete token handshakes). _Port 1337? "Leet?" my ass—I am the leet! hacker doing all the heavy lifting to fix their broken certificate rules here._
 * **Proprietary Network Blocks:** The servers actively block standard data packet structures, or require internal fallback maps just to keep name resolution working.
 * **Closed/Hidden Source Code:** If your provider requires a proprietary, closed-source client app to connect or fetch profiles, it cannot be integrated into this native Kodi service.
-
----
 
 ### 🔒 Requirements for Adding New VPN Providers
 
@@ -38,8 +32,6 @@ To add and maintain support for a specific VPN provider (such as NordVPN, PIA, o
     * **Fund a Subscription**: Pay for at least one month (or the duration of development) of the provider's service for the developer.
 
 *Integrations will not be considered or updated until account access or funding is verified.*
-
----
 
 ### 📥 How to Request a New Provider
 
