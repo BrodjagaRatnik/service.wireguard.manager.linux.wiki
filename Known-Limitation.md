@@ -2,7 +2,6 @@
 
 > **Component:** service.wireguard.manager.linux · **Applies to:** Linux Desktop builds
 > **Version:** v1.0.6
----
 
 ## Required: Disable Autoconnect After Import
 ### Behavior
@@ -12,7 +11,6 @@
 ### Required Implementation (v1.0.6)
 
 After every profile import, explicitly apply `connection.autoconnect no` for all imported profiles.
----
 
 ## Known Limitation: Polkit Authorization on Desktop
 ### Description
@@ -25,7 +23,6 @@ Some Linux distributions require `auth_admin_keep` for NetworkManager operations
 | LibreELEC/embedded | No (Kodi runs as root) |
 | Ubuntu/Debian/Mint (standard) | No (`netdev` group grants access) |
 | Custom/enterprise policies | Yes |
----
 
 ## ⚠️ What NOT To Do Outside Kodi
 | Action | Consequence |
@@ -46,7 +43,6 @@ Some Linux distributions require `auth_admin_keep` for NetworkManager operations
 | **`setsid` / `kill` + relaunch of Kodi outside the desktop session** | Breaks the GUI/window-property coupling; state files and window properties desync |
 
 > NetworkManager and Polkit bind authorization to an active *login seat*. An SSH session does not hold one. Operations that succeed locally fall back to degraded permission paths over SSH — producing race conditions and authorization-context divergence that manifests as datapad breakage with no matching log entry. Treat the SSH route as an invalid test environment, period.
----
 
 ## 📉 Lesson Learned v1.0.6: 0 B Received Datapad Regression
 
@@ -68,7 +64,6 @@ Autoconnect/hardening modify-options were added to `nm_manager.py` on top of a p
 ### Remediation
 
 `nm_manager.py` reverted to minimal (modifies stripped). Symptom gone, A/B documented.
----
 
 ## 🛠️ Development Harness: Respawn-Helper as the Only Remote Restart
 
